@@ -230,16 +230,6 @@ export const MINOR: Minor[] = [
     image: "figures/defi-gap.png",
     links: [{ label: "GitHub", href: "https://github.com/IshanJawale/defi-apy-mirage" }],
   },
-  {
-    title: "Kaggle Expert",
-    kicker: "Competitive ML",
-    body: "Six medals and a top-3 % global rank, including Podcast Listening Time (rank 100 of 3,310) and insurance-premium regression.",
-    stat: "6 medals · top 3 %",
-    links: [
-      { label: "Portfolio", href: "https://parth-rait.github.io/Kaggle-Competitions-/" },
-      { label: "Kaggle", href: "https://www.kaggle.com/parthrait" },
-    ],
-  },
 ];
 
 // economics field research, carried over from the earlier site
@@ -255,7 +245,7 @@ export const SCORES: { value: string; unit: string; label: string; note: string 
   { value: "99.97", unit: "percentile", label: "CUET", note: "Common University Entrance Test" },
   { value: "93.4", unit: "percentile", label: "CAT", note: "Common Admission Test" },
   { value: "405", unit: "AIR", label: "GATE Economics", note: "Qualified · All India Rank 405" },
-  { value: "Top 3 %", unit: "global", label: "Kaggle Expert", note: "Six competition medals" },
+  { value: "100th", unit: "of 3,310", label: "Kaggle · Notebooks Expert", note: "Top 3 % finish · 6 medals" },
 ];
 
 export const EDUCATION: { when: string; what: string; where: string; detail: string }[] = [
@@ -265,6 +255,7 @@ export const EDUCATION: { when: string; what: string; where: string; detail: str
 ];
 
 export const EXPERIENCE: { when: string; role: string; where: string; detail: string }[] = [
+  { when: "2024 –", role: "Notebooks Expert", where: "Kaggle", detail: "Best finish 100th of 3,310 (top 3 %); 6 medals; highest global rank 1,886. Three solo competitions." },
   { when: "Apr – May 2025", role: "ML & NLP Research Intern", where: "Edunet Foundation × Microsoft", detail: "WhatsApp sentiment pipeline; 4 classifiers benchmarked to ≈82 % accuracy; K-Means theme discovery." },
   { when: "Dec 2024 – Feb 2025", role: "Social Science Research Trainee", where: "TISS", detail: "Mixed-methods analysis in pandas / NumPy; focus groups with 180+ participants; policy recommendations." },
   { when: "Mar 2024 –", role: "Finance Head & Founding Member", where: "Career Guidance Cell, TISS", detail: "Managed a ₹2 lakh+ annual fund; career fairs and workshops for 100+ students." },
@@ -277,5 +268,47 @@ export const CONTACT = {
     { label: "LinkedIn", href: "https://www.linkedin.com/in/parth-rait-3a1989267" },
     { label: "Kaggle", href: "https://www.kaggle.com/parthrait" },
     { label: "ResearchGate", href: "https://www.researchgate.net/publication/389514813_Wanegaon_-_The_Story_of_every_village" },
+  ],
+};
+
+// Kaggle, as shown on kaggle.com/parthrait (December 2026)
+export const KAGGLE = {
+  profile: "https://www.kaggle.com/parthrait",
+  tier: "Notebooks Expert",
+  stats: [
+    { value: "100th", label: "of 3,310 teams", note: "Best finish · top 3 %" },
+    { value: "6", label: "medals", note: "Notebooks" },
+    { value: "1,886", label: "highest global rank", note: "Notebooks ranking" },
+    { value: "3,119", label: "of 56,742 today", note: "Top 5.5 %" },
+  ],
+  activity: "10 public notebooks · 97 upvotes · 32 forks",
+  competitions: [
+    {
+      title: "Predict Podcast Listening Time",
+      series: "Playground S5E4",
+      rank: 100,
+      of: 3310,
+      metric: "Private RMSE 11.68 min",
+      body: "LightGBM over 91 target-encoded feature crosses: every 2-, 3- and 4-way combination of seven columns such as episode length, host popularity and ad count. The final entry blended two prediction sets 55 / 45.",
+      href: "https://www.kaggle.com/code/parthrait/predict-podcast-listening-time-l1-soln",
+    },
+    {
+      title: "Regression with an Insurance Dataset",
+      series: "Playground S4E12",
+      rank: 651,
+      of: 2390,
+      metric: "RMSLE 1.046",
+      body: "CatBoost on a log-transformed premium with 5-fold CV and early stopping. The policy date became year, month, week and cyclical sine / cosine terms; categorical columns were frequency-encoded.",
+      href: "https://www.kaggle.com/code/parthrait/regression-but-i-finally-use-categorical-data",
+    },
+    {
+      title: "Predict Calorie Expenditure",
+      series: "Playground S5E5",
+      rank: 1426,
+      of: 4316,
+      metric: "RMSLE 0.0573",
+      body: "XGBoost on log calories from age, height, weight, duration, heart rate and body temperature, 3-fold CV with 2,000 trees and early stopping.",
+      href: "https://www.kaggle.com/code/parthrait/predict-calorie-t1-0-05726",
+    },
   ],
 };

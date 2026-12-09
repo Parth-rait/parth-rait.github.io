@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { PROJECTS, MINOR, FIELD, SCORES, EDUCATION, EXPERIENCE, CONTACT } from "../content";
 import { Case } from "./Case";
+import { Kaggle } from "./Kaggle";
 import styles from "./Portfolio.module.css";
 
 export type PortfolioSection = "work" | "research" | "record" | "contact";
@@ -33,6 +34,23 @@ export function Portfolio({ onSection }: { onSection: (name: PortfolioSection | 
       blocks.forEach((b) => reveal!.observe(b));
     }
 
+    // an instant jump (a #hash link, a nav click from the story) can land without
+    // the observer seeing the blocks cross in: once scrolling settles, reveal
+    // anything that is on screen or already passed
+    let settle = 0;
+    const sweep = () => {
+      for (const b of blocks)
+        if (!b.classList.contains(styles.in) && b.getBoundingClientRect().top < innerHeight * 0.92) {
+          b.classList.add(styles.in);
+          reveal?.unobserve(b);
+        }
+    };
+    const onScroll = () => {
+      clearTimeout(settle);
+      settle = window.setTimeout(sweep, 140);
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+
     const visible = new Map<string, number>();
     const spy = new IntersectionObserver(
       (entries) => {
@@ -52,6 +70,8 @@ export function Portfolio({ onSection }: { onSection: (name: PortfolioSection | 
     );
     SECTION_IDS.forEach((id) => spy.observe(document.getElementById(id)!));
     return () => {
+      clearTimeout(settle);
+      removeEventListener("scroll", onScroll);
       reveal?.disconnect();
       spy.disconnect();
     };
@@ -70,9 +90,9 @@ export function Portfolio({ onSection }: { onSection: (name: PortfolioSection | 
               Systems I&rsquo;ve <em>architected.</em>
             </h2>
             <p className={styles.lede}>
-              Four builds from Plaksha and before: what each one is for, how it&rsquo;s split into parts, and the numbers it
-              produced. Measured, modelled and synthetic numbers are labelled as such, and the misses are shown next to the
-              hits.
+              Four builds from Plaksha and before, then my Kaggle record. For each: what it&rsquo;s for, how it&rsquo;s split
+              into parts, and the numbers it produced. Measured, modelled and synthetic numbers are labelled as such, and the
+              misses sit next to the hits.
             </p>
             <ol className={styles.toc}>
               {PROJECTS.map((p) => (
@@ -83,12 +103,20 @@ export function Portfolio({ onSection }: { onSection: (name: PortfolioSection | 
                   </a>
                 </li>
               ))}
+              <li>
+                <a href="#kaggle">
+                  <span>05</span>
+                  Kaggle Expert
+                </a>
+              </li>
             </ol>
           </header>
 
           {PROJECTS.map((p) => (
             <Case key={p.id} p={p} />
           ))}
+
+          <Kaggle />
 
           <div className={styles.minor}>
             <h3 className={styles.h3} data-reveal>

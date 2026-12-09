@@ -5,9 +5,9 @@
   --bg: #000;
   --ink: #f3f2f0;
   --ink-hover: #fff;
-  --muted: rgba(243, 242, 240, 0.56);
+  --muted: rgba(243, 242, 240, 0.74);
   --faint: rgba(243, 242, 240, 0.14);
-  --whisper: rgba(243, 242, 240, 0.32);
+  --whisper: rgba(243, 242, 240, 0.5);
   --accent: #e67e22;
   --on-ink: #0a0a0a;
   --ghost-hover: rgba(255, 255, 255, 0.06);
@@ -32,7 +32,7 @@
   --size-section: clamp(40px, 5vw, 84px);
   --size-case: clamp(30px, 3vw, 46px);
   --size-stat: clamp(30px, 3.2vw, 48px);
-  --size-mono: 12px;
+  --size-mono: 13px;
   --section-pad: clamp(88px, 12vw, 168px);
   --max: 1240px;
 
@@ -53,19 +53,19 @@
 
   --size-display: clamp(48px, 6.6vw, 112px);
   --size-heading: clamp(34px, 3.3vw, 54px);
-  --size-lede: clamp(15px, 1.25vw, 18px);
-  --size-closer: clamp(15px, 1.2vw, 19px);
+  --size-lede: clamp(16px, 1.3vw, 19px);
+  --size-closer: clamp(17px, 1.35vw, 21px);
   --size-brand: 27px;
   --size-vibe: 1.04em;
   --size-button: 15px;
   --size-button-small: 13px;
-  --size-body: 15px;
+  --size-body: 16px;
   --size-nav: 14px;
   --size-cue: 13px;
   --size-label: 13px;
-  --size-label-note: 12px;
-  --size-eyebrow: 12px;
-  --size-footnote: 11px;
+  --size-label-note: 12.5px;
+  --size-eyebrow: 13px;
+  --size-footnote: 12px;
 
   --track-display: -0.02em;
   --track-heading: -0.015em;
