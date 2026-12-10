@@ -8,7 +8,7 @@ export function Kaggle() {
   return (
     <article id="kaggle" className={styles.kaggle} aria-labelledby="kaggle-title">
       <header className={styles.head} data-reveal>
-        <p className={styles.index}>05</p>
+        <p className={styles.index}>07</p>
         <div>
           <span className={styles.badge}>
             <i aria-hidden="true" /> Kaggle · {KAGGLE.tier}

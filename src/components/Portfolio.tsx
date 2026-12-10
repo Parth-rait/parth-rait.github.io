@@ -90,7 +90,7 @@ export function Portfolio({ onSection }: { onSection: (name: PortfolioSection | 
               Systems I&rsquo;ve <em>architected.</em>
             </h2>
             <p className={styles.lede}>
-              Four builds from Plaksha and before, then my Kaggle record. For each: what it&rsquo;s for, how it&rsquo;s split
+              Six builds, two of them hackathon entries for Amazon and Meta, then my Kaggle record. For each: what it&rsquo;s for, how it&rsquo;s split
               into parts, and the numbers it produced. Measured, modelled and synthetic numbers are labelled as such, and the
               misses sit next to the hits.
             </p>
@@ -105,7 +105,7 @@ export function Portfolio({ onSection }: { onSection: (name: PortfolioSection | 
               ))}
               <li>
                 <a href="#kaggle">
-                  <span>05</span>
+                  <span>07</span>
                   Kaggle Expert
                 </a>
               </li>
@@ -223,14 +223,22 @@ export function Portfolio({ onSection }: { onSection: (name: PortfolioSection | 
               Before AI, I studied economies on foot: 1,000+ households surveyed across rural India, analysed in Python.
             </p>
             <div className={styles.fieldGrid}>
-              {FIELD.map((f) => (
-                <a key={f.title} className={styles.fieldItem} href={f.href} target="_blank" rel="noreferrer" data-reveal>
-                  <span className={styles.kicker}>{f.tag}</span>
-                  <b>{f.title}</b>
-                  <span>{f.body}</span>
-                  <i aria-hidden="true">↗</i>
-                </a>
-              ))}
+              {FIELD.map((f) =>
+                f.href ? (
+                  <a key={f.title} className={styles.fieldItem} href={f.href} target="_blank" rel="noreferrer" data-reveal>
+                    <span className={styles.kicker}>{f.tag}</span>
+                    <b>{f.title}</b>
+                    <span>{f.body}</span>
+                    <i aria-hidden="true">↗</i>
+                  </a>
+                ) : (
+                  <div key={f.title} className={styles.fieldItem} data-reveal>
+                    <span className={styles.kicker}>{f.tag}</span>
+                    <b>{f.title}</b>
+                    <span>{f.body}</span>
+                  </div>
+                ),
+              )}
             </div>
           </div>
         </div>
