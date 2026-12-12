@@ -53,7 +53,7 @@ export function Nav({
           </a>
         ))}
       </div>
-      <Button small href="docs/Parth_Rait_Resume.pdf" external>
+      <Button small href="docs/Parth_Rait_Resume.pdf?v=2026-12-12" external>
         Résumé
       </Button>
     </nav>

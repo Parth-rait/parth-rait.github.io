@@ -311,7 +311,7 @@ export function Portfolio({ onSection }: { onSection: (name: PortfolioSection | 
                 {l.label} ↗
               </a>
             ))}
-            <a href="docs/Parth_Rait_Resume.pdf" target="_blank" rel="noreferrer">
+            <a href="docs/Parth_Rait_Resume.pdf?v=2026-12-12" target="_blank" rel="noreferrer">
               Résumé (PDF) ↗
             </a>
           </div>
