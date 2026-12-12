@@ -1,7 +1,9 @@
 import { useEffect, useRef } from "react";
-import { PROJECTS, MINOR, FIELD, SCORES, EDUCATION, EXPERIENCE, CONTACT } from "../content";
+import { PROJECTS, MINOR, FIELD, SCORES, SHOW_EXAM_SCORES, EDUCATION, EXPERIENCE, CONTACT } from "../content";
 import { Case } from "./Case";
 import { Kaggle } from "./Kaggle";
+import { WorkIndex } from "./WorkIndex";
+import { ProjectBar } from "./ProjectBar";
 import styles from "./Portfolio.module.css";
 
 export type PortfolioSection = "work" | "research" | "record" | "contact";
@@ -79,6 +81,7 @@ export function Portfolio({ onSection }: { onSection: (name: PortfolioSection | 
 
   return (
     <div ref={root} className={styles.act}>
+      <ProjectBar />
       {/* WORK */}
       <section id="work" className={styles.section} aria-labelledby="work-title">
         <div className={styles.wrap}>
@@ -90,26 +93,11 @@ export function Portfolio({ onSection }: { onSection: (name: PortfolioSection | 
               Systems I&rsquo;ve <em>architected.</em>
             </h2>
             <p className={styles.lede}>
-              Six builds, two of them hackathon entries for Amazon and Meta, then my Kaggle record. For each: what it&rsquo;s for, how it&rsquo;s split
-              into parts, and the numbers it produced. Measured, modelled and synthetic numbers are labelled as such, and the
+              Six builds, two of them hackathon entries for Amazon and Meta, then my Kaggle record. Pick one below, or read straight through: each opens with what it&rsquo;s for and the numbers it produced, with the build
+              folded underneath. Measured, modelled and synthetic numbers are labelled as such, and the
               misses sit next to the hits.
             </p>
-            <ol className={styles.toc}>
-              {PROJECTS.map((p) => (
-                <li key={p.id}>
-                  <a href={`#${p.id}`}>
-                    <span>{p.index}</span>
-                    {p.title}
-                  </a>
-                </li>
-              ))}
-              <li>
-                <a href="#kaggle">
-                  <span>07</span>
-                  Kaggle Expert
-                </a>
-              </li>
-            </ol>
+            <WorkIndex />
           </header>
 
           {PROJECTS.map((p) => (
@@ -256,7 +244,7 @@ export function Portfolio({ onSection }: { onSection: (name: PortfolioSection | 
             </h2>
           </header>
           <div className={styles.scores}>
-            {SCORES.map((s) => (
+            {SCORES.filter((s) => SHOW_EXAM_SCORES || !s.exam).map((s) => (
               <div key={s.label} className={styles.score} data-reveal>
                 <span className={styles.scoreValue}>{s.value}</span>
                 <span className={styles.scoreUnit}>{s.unit}</span>

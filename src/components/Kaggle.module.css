@@ -1,6 +1,7 @@
 /* Kaggle: competitive ML record, styled as a highlighted case inside Work */
 .kaggle {
   position: relative;
+  scroll-margin-top: 72px;
   margin: clamp(64px, 9vw, 128px) 0 0;
   padding: clamp(28px, 4.5vw, 64px);
   border-radius: var(--radius-card);

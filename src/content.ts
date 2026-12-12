@@ -27,8 +27,17 @@ export interface Link {
   href: string;
 }
 
+// the front-door card for a project in the Work index
+export interface Card {
+  badge: string;
+  value: string;
+  label: string;
+  cover?: string;
+}
+
 export interface Project {
   id: string;
+  card: Card;
   index: string;
   title: string;
   hook: string;
@@ -53,6 +62,7 @@ const PF_RELEASE = "https://github.com/Parth-rait/parc-ferme/releases/tag/demo-v
 export const PROJECTS: Project[] = [
   {
     id: "parc-ferme",
+    card: { badge: "Plaksha · HPC · Agents", value: "84–91 %", label: "held-out races where the RL pit agent beat the pit rule", cover: "media/pf-hud.jpg" },
     index: "01",
     title: "Parc Fermé",
     hook: "A Formula 1 engineering system where every number says where it came from.",
@@ -100,6 +110,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "pip",
+    card: { badge: "Amazon Developer Hackathon", value: "0 / 218", label: "spoiler leaks across two films, all on-device" },
     index: "02",
     title: "Pip",
     hook: "A film companion for Fire TV that answers \u201cwho is that?\u201d without ever telling you what comes next.",
@@ -146,6 +157,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "reasoning-loops",
+    card: { badge: "Research · code private", value: "92.8 → 41.2 %", label: "loop rate after a single rank-one weight edit" },
     index: "03",
     title: "Probe + Edit",
     hook: "Finding the direction inside a language model that makes it think in circles, and editing it out.",
@@ -190,6 +202,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "bima-sarthi",
+    card: { badge: "Meta AI Hackathon · ongoing", value: "18 / 18", label: "safe abstentions on real court cases, never false hope" },
     index: "04",
     title: "Bima Sarthi",
     hook: "Was your health-insurance claim rejected by the rules? A rule checker that quotes the regulation and drafts the grievance.",
@@ -229,6 +242,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "mini-finrl",
+    card: { badge: "Independent", value: "0.69 vs 0.88", label: "Sharpe: chasing last year’s winner vs plain risk parity" },
     index: "05",
     title: "mini-FinRL",
     hook: "Do deep-RL trading rankings survive a different market path, or are they luck of one history?",
@@ -240,7 +254,7 @@ export const PROJECTS: Project[] = [
       ["Agents", "PPO, SAC and TD3 vs 4 classical baselines"],
     ],
     why: "Most trading-agent papers train and test on the one market history that actually happened. If PPO beats SAC there, is that skill, or that path?",
-    what: "One agent wrapper, two algorithms (PPO, SAC), two applications (stock trading and portfolio allocation), evaluated on historical data and on synthetic paths sampled from a fitted Gaussian HMM regime model, across multiple seeds. Strict layering: data → environments → agents → evaluation, so swapping a data source never touches the RL code.",
+    what: "One agent wrapper, three algorithms (PPO, SAC, TD3), two applications (stock trading and portfolio allocation), evaluated on historical data, on 7 walk-forward years and on 20 synthetic paths sampled from a fitted Gaussian HMM regime model, across 3 seeds. Strict layering: data → environments → agents → evaluation, so swapping a data source never touches the RL code.",
     youtube: { id: "yNb6URCGGPw", caption: "Five-minute walkthrough: what was built, what was found, what I'd do differently." },
     media: [],
     segmentsTitle: "Layers",
@@ -266,6 +280,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "yatri-bandhu",
+    card: { badge: "HCI · Plaksha", value: "68 routes", label: "of Chandigarh’s buses made readable; 33-student pilot" },
     index: "06",
     title: "Yatri Bandhu",
     hook: "Don't make students understand the transport system. Make the system understandable to students.",
@@ -332,10 +347,13 @@ export const FIELD: { tag: string; title: string; body: string; href?: string }[
   { tag: "Infrastructure", title: "Indian urban transport", body: "Metro efficiency and last-mile connectivity in Indian cities.", href: "https://parth-rait.github.io/Indian-Urban-Transport/" },
 ];
 
-export const SCORES: { value: string; unit: string; label: string; note: string }[] = [
-  { value: "99.97", unit: "percentile", label: "CUET", note: "Common University Entrance Test" },
-  { value: "93.4", unit: "percentile", label: "CAT", note: "Common Admission Test" },
-  { value: "405", unit: "AIR", label: "GATE Economics", note: "Qualified · All India Rank 405" },
+// Exam ranks are hidden for now. Set this to true to show CUET, CAT and GATE again.
+export const SHOW_EXAM_SCORES = false;
+
+export const SCORES: { value: string; unit: string; label: string; note: string; exam?: boolean }[] = [
+  { value: "99.97", unit: "percentile", label: "CUET", note: "Common University Entrance Test", exam: true },
+  { value: "93.4", unit: "percentile", label: "CAT", note: "Common Admission Test", exam: true },
+  { value: "405", unit: "AIR", label: "GATE Economics", note: "Qualified · All India Rank 405", exam: true },
   { value: "100th", unit: "of 3,310", label: "Kaggle · Notebooks Expert", note: "Top 3 % finish · 6 medals" },
 ];
 

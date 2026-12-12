@@ -43,10 +43,17 @@ export function App() {
   const [story, setStory] = useState<SectionName | null>("overview");
   const [section, setSection] = useState<PortfolioSection | null>(null);
   const [solidNav, setSolidNav] = useState(false);
+  const [inPortfolio, setInPortfolio] = useState(false);
 
-  // over the portfolio the nav needs a real backdrop, not the story's fade
+  // over the portfolio the nav needs a real backdrop, not the story's fade;
+  // the project bar under it needs to know how tall it is
   useEffect(() => {
-    const check = () => setSolidNav(scrollY > (spacer.current?.offsetHeight ?? 0) - 80);
+    const check = () => {
+      const end = spacer.current?.offsetHeight ?? 0;
+      setSolidNav(scrollY > end - 80);
+      setInPortfolio(scrollY > end - innerHeight * 0.5);
+      if (nav.current) document.documentElement.style.setProperty("--nav-h", `${nav.current.offsetHeight}px`);
+    };
     check();
     addEventListener("scroll", check, { passive: true });
     addEventListener("resize", check);
@@ -118,7 +125,9 @@ export function App() {
     history.replaceState(null, "", `#${name}`);
   }, []);
 
-  const active: NavTarget | null = section ?? (story === "overview" || story === "inside" ? story : null);
+  // once the portfolio fills the screen the story's sections no longer apply
+  const active: NavTarget | null =
+    section ?? (inPortfolio ? "work" : story === "overview" || story === "inside" ? story : null);
 
   return (
     <>

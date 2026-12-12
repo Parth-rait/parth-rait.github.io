@@ -56,6 +56,12 @@ export function Case({ p }: { p: Project }) {
         ))}
       </dl>
 
+      {/* why it exists stays in view; the rest of the build is folded below */}
+      <div className={styles.story} data-reveal>
+        <h4>Why</h4>
+        <p>{p.why}</p>
+      </div>
+
       {/* the lead visual: the demo video, a walkthrough, phone screens or the key figure */}
       <div className={styles.stage} data-reveal>
         {p.video ? (
@@ -100,31 +106,6 @@ export function Case({ p }: { p: Project }) {
         </div>
       )}
 
-      <div className={styles.story} data-reveal>
-        <div>
-          <h4>Why</h4>
-          <p>{p.why}</p>
-        </div>
-        <div>
-          <h4>What</h4>
-          <p>{p.what}</p>
-        </div>
-      </div>
-
-      <div className={styles.system} data-reveal>
-        <h4>{p.segmentsTitle}</h4>
-        <ol className={styles.segments}>
-          {p.segments.map((s, i) => (
-            <li key={s.name} className={s.owner ? styles.theirs : undefined}>
-              <span className={styles.step}>{String(i + 1).padStart(2, "0")}</span>
-              <b>{s.name}</b>
-              <p>{s.does}</p>
-              {s.owner && <span className={styles.owner}>{s.owner}</span>}
-            </li>
-          ))}
-        </ol>
-      </div>
-
       <div className={styles.numbers} data-reveal>
         <h4>The numbers</h4>
         <div className={styles.stats}>
@@ -148,6 +129,37 @@ export function Case({ p }: { p: Project }) {
           </div>
         )}
       </div>
+
+      {/* the build, folded: what it does and how it's split */}
+      <details className={styles.more} data-reveal>
+        <summary>
+          <span>
+            What it does and how it&rsquo;s built
+            <small>{p.segments.length} parts · {p.segmentsTitle.toLowerCase()}</small>
+          </span>
+          <i aria-hidden="true" />
+        </summary>
+        <div className={styles.moreBody}>
+          <div className={styles.story}>
+            <h4>What</h4>
+            <p>{p.what}</p>
+          </div>
+
+          <div className={styles.system}>
+            <h4>{p.segmentsTitle}</h4>
+            <ol className={styles.segments}>
+              {p.segments.map((s, i) => (
+                <li key={s.name} className={s.owner ? styles.theirs : undefined}>
+                  <span className={styles.step}>{String(i + 1).padStart(2, "0")}</span>
+                  <b>{s.name}</b>
+                  <p>{s.does}</p>
+                  {s.owner && <span className={styles.owner}>{s.owner}</span>}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </details>
 
       <footer className={styles.foot} data-reveal>
         {p.links.map((l) => (
